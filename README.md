@@ -99,3 +99,13 @@ Checks: `npm test`, `node tests/leisure.test.mjs`, `python tests/leisure-browser
 - Official 001/002 stories, their fixed clocks/ETA, all original illustrations and the leisure album remain separate from gameplay. No real conversation upload or automatic ChatGPT memory synchronization.
 
 See [the complete roadmap](docs/v2-roadmap/README.md) and [save/QA contract](docs/v2-roadmap/pr08/README.md). These are feature PRs; main merge and production deployment require separate review.
+
+## ASTERIA-II SHES
+
+선실 지도에서 **엔진실 → SHES 아공간 관문**을 선택합니다. HECC에서 운용 시작을 누르면 Level 0~5의 전력 수요와 공급을 모의 운전할 수 있습니다. 기관 카드를 열면 개별 제어와 오프라인 가이드북을 사용할 수 있습니다. 운용 기록은 공식 항해일지 및 생존 모드 재고와 독립적입니다.
+
+- 지도 우측 상단에서 **지도 전체 화면**을 선택합니다. 모바일 브라우저는 필요할 때 화면을 덮는 보기로 전환합니다. 조종실과 상단 메뉴의 **3D 함교 입장**은 별도 사이트를 새 탭에서 엽니다. 두 사이트의 SHES 상태는 동기화되지 않습니다.
+- 설치 앱의 이름은 **Asteria-II**입니다. 기존 설치 앱의 이름과 아이콘 갱신 시점은 브라우저와 OS에 따라 다릅니다. 변경이 반영되지 않으면 필요한 게임 JSON을 먼저 내려받고, 앱 아이콘을 제거한 뒤 사이트를 다시 열어 설치할 수 있습니다.
+- 기기 저장에 동의하거나 직접 파일을 내려받으면 SHES 진행을 함께 보관합니다. 복원 시 모의 운용은 일시정지, 엔진은 Level 0 안전 대기에서 시작됩니다.
+
+설계와 운용 사양은 [SHES 개발 및 검증 기록](docs/shes/README.md)에서 확인할 수 있습니다.

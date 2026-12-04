@@ -1,14 +1,17 @@
-import {createGameState,freeze,SCHEMA_VERSION} from './game-state.js';
+import {createShes,restoreShes} from './shes-model.js';
+import {createGameState,freeze} from './game-state.js';
 import {RESOURCE_IDS,ROOM_IDS,object,exact,identifier} from './game-events.js';
 import {MISSIONS} from './mission-model.js';
 import {TECHNOLOGIES} from './research-model.js';
 import {MODULES} from './module-catalog.js';
+export const SAVE_VERSION=3;
 export const FORMAT='marie-world-save',MAX_SAVE_BYTES=2*1024*1024;
 export const SAVE_KEYS=Object.freeze({consent:'marie-world:v2:consent',data:'marie-world:v2:save'});
 const integer=(n,min,max)=>{if(!Number.isSafeInteger(n)||n<min||n>max)throw new TypeError('Invalid integer');};
 function missionNumber(id,sequence){if(typeof id!=='string'||!/^mission:[1-9]\d*$/.test(id))throw new TypeError('Invalid mission id');const n=Number(id.slice(8));integer(n,1,sequence);return n;}
+const GAME_KEYS = ['day','minute','mode','room','speed','destination','resources','progress','research','installed','exploration','missions','receipts'];
 function validateGame(g){
- exact(g,['day','minute','mode','room','speed','destination','resources','progress','research','installed','exploration','missions','receipts']);
+ exact(g,[...GAME_KEYS,'shes']);
  integer(g.day,1,1000000);integer(g.minute,0,1439);if(!['healing','survival'].includes(g.mode)||!ROOM_IDS.includes(g.room)||![1,2,4].includes(g.speed)||![0,1,2].includes(g.destination))throw new TypeError('Invalid play settings');
  exact(g.resources,['amounts','lastRescueAt']);exact(g.resources.amounts,RESOURCE_IDS);
  for(const n of Object.values(g.resources.amounts))if(!Number.isFinite(n)||n<0||n>100||(g.mode==='healing'&&(n<15||!Number.isInteger(n))))throw new TypeError('Invalid inventory');
@@ -32,23 +35,23 @@ function validateGame(g){
  for(const id of receipts)if(id.startsWith('mission:'))missionNumber(id,g.exploration.sequence);
  return g;
 }
-function dataFromState(s){return structuredClone({day:s.day,minute:s.minute,mode:s.mode,room:s.crew.marie.room,speed:s.session.speed,destination:s.session.destination,resources:s.resources,progress:s.progress,research:s.research,installed:s.modules.installed,exploration:s.exploration,missions:s.missions,receipts:s.processedEventIds});}
+function dataFromState(s){return structuredClone({day:s.day,minute:s.minute,mode:s.mode,room:s.crew.marie.room,speed:s.session.speed,destination:s.session.destination,resources:s.resources,progress:s.progress,research:s.research,installed:s.modules.installed,exploration:s.exploration,missions:s.missions,receipts:s.processedEventIds,shes:s.shes});}
 function stateFromData(g){
  validateGame(g);const base=createGameState(),next=structuredClone(base);next.day=g.day;next.minute=g.minute;next.mode=g.mode;next.crew.marie.room=g.room;next.session.speed=g.speed;next.session.destination=g.destination;next.session.auto=false;next.session.crewAutomation=false;next.features.newEconomy=g.mode==='survival';
- next.resources=structuredClone(g.resources);for(const key of RESOURCE_IDS)next.stats[key]=Math.round(g.resources.amounts[key]);next.progress=structuredClone(g.progress);next.research=structuredClone(g.research);next.modules.installed=structuredClone(g.installed);next.exploration=structuredClone(g.exploration);next.missions=structuredClone(g.missions);next.processedEventIds=[...g.receipts];return freeze(next);
+ next.resources=structuredClone(g.resources);for(const key of RESOURCE_IDS)next.stats[key]=Math.round(g.resources.amounts[key]);next.progress=structuredClone(g.progress);next.research=structuredClone(g.research);next.modules.installed=structuredClone(g.installed);next.exploration=structuredClone(g.exploration);next.missions=structuredClone(g.missions);next.processedEventIds=[...g.receipts];next.shes=restoreShes(g.shes);return freeze(next);
 }
 // v1 is an explicitly tagged legacy snapshot fixture, not an earlier auto-save.
 // The migration table makes future versions opt-in and rejects unknown versions.
-const MIGRATIONS={1:data=>{
+const MIGRATIONS={2:data=>{exact(data,GAME_KEYS);return {...data,shes:createShes()};},1:data=>{
  exact(data,['day','minute','stats','room','destination','speed']);
  const source={day:data.day,minute:data.minute,stats:data.stats,room:data.room,destination:data.destination,speed:data.speed,auto:false,feed:[]};
  const base=createGameState(source);return dataFromState(base);
 }};
-export function encodeSave(state){const game=dataFromState(state);validateGame(game);const text=JSON.stringify({format:FORMAT,schemaVersion:SCHEMA_VERSION,game},null,2);if(new TextEncoder().encode(text).length>MAX_SAVE_BYTES)throw new Error('Save too large');return text;}
+export function encodeSave(state){const game=dataFromState(state);validateGame(game);restoreShes(game.shes);const text=JSON.stringify({format:FORMAT,schemaVersion:SAVE_VERSION,game},null,2);if(new TextEncoder().encode(text).length>MAX_SAVE_BYTES)throw new Error('Save too large');return text;}
 export function decodeSave(text){
  if(typeof text!=='string'||new TextEncoder().encode(text).length>MAX_SAVE_BYTES)throw new TypeError('Save too large');
  const envelope=JSON.parse(text);exact(envelope,['format','schemaVersion','game']);if(!Number.isSafeInteger(envelope.schemaVersion))throw new TypeError('Invalid save version');if(envelope.format!==FORMAT)throw new TypeError('Unknown save format');
- let data=envelope.game;if(envelope.schemaVersion!==SCHEMA_VERSION){if(!Object.hasOwn(MIGRATIONS,envelope.schemaVersion))throw new TypeError('Unsupported save version');data=MIGRATIONS[envelope.schemaVersion](data);}
+ let data=envelope.game;if(envelope.schemaVersion!==SAVE_VERSION){if(!Object.hasOwn(MIGRATIONS,envelope.schemaVersion))throw new TypeError('Unsupported save version');data=MIGRATIONS[envelope.schemaVersion](data);}
  return stateFromData(data);
 }
 export function createLocalStore(storage){

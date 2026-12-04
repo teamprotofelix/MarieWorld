@@ -121,7 +121,7 @@ test("offline cache includes story modules, metadata, canon and all illustration
     sw + ";globalThis.assets=ASSETS;globalThis.version=VERSION;",
     box,
   );
-  assert.equal(box.version, "marie-v2-sae-01");
+  assert.equal(box.version, "marie-v3-shes-hecc");
   for (const path of [
     "voyage.js",
     "voyage-data.js",

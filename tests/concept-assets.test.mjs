@@ -22,7 +22,7 @@ test('concepts are excluded from core install and individually allowed for runti
   vm.runInContext((await read('sw.js')).toString()+';globalThis.core=ASSETS;globalThis.optional=OPTIONAL_ASSETS;', box);
   assert(!box.core.some(p=>p.includes('concepts/v2')));
   const manifest=JSON.parse(await read('docs/v2-roadmap/asset_manifest.json'));
-  assert.deepEqual([...box.optional].sort(),manifest.assets.map(a=>'./'+a.file).sort());
+  assert.deepEqual([...box.optional].filter(p=>p.includes('concepts/v2')).sort(),manifest.assets.map(a=>'./'+a.file).sort());
   for(const p of ['./ship-views.js','./ship-exterior.js','./ship-v2.css']) assert(box.core.includes(p));
 });
 test('new ship view uses relative art on demand and states the future-concept boundary', async () => {

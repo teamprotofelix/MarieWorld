@@ -1,6 +1,6 @@
 import './building-ui.js';
 import {game} from './game/session.js';
-import {encodeSave,decodeSave,createLocalStore,MAX_SAVE_BYTES} from './game/save-manager.js';
+import {encodeSave,decodeSave,createLocalStore,MAX_SAVE_BYTES,SAVE_VERSION} from './game/save-manager.js';
 const $=id=>document.getElementById(id);let store=null,enabled=false,autosaveReady=false,timer=0,pending=null,confirmAction=null,returnFocus=null;
 try{store=createLocalStore(window.localStorage);}catch{}
 function message(text){$('saveStatus').textContent=text;}
@@ -22,12 +22,12 @@ $('saveDialog').addEventListener('close',()=>{pending=null;confirmAction=null;re
 $('saveConfirm').onclick=()=>{const action=confirmAction;$('saveDialog').close();try{action?.();}catch{message('저장 작업을 완료하지 못했습니다. 현재 게임과 이전 파일은 유지됩니다.');}controls();};
 $('saveEnable').onclick=()=>{
  if(enabled){enabled=false;stop();try{store.disable();}catch{}message('자동 저장과 다음 방문의 자동 복원을 중지했습니다. 기존 게임 파일은 전체 삭제를 누를 때까지 이 브라우저에 남습니다.');controls();return;}
- confirm('이 기기에 게임을 저장할까요?','현재 진행을 지금 저장합니다. 이전 저장이 있으면 대체하므로 필요하면 먼저 저장 불러오기를 선택하세요. 이후 약 10초마다 자동 저장합니다. 다음 방문에는 저장을 읽어 자동 여행 OFF로 복원합니다. 저장되는 것은 게임 시간·재고·연구·설비·임무뿐입니다. 외부 전송은 없으며 이 브라우저를 지우면 저장도 삭제됩니다.',()=>{store.enable();try{store.save(game.snapshot());enabled=true;startTimer();message('자동 저장을 켰습니다. 현재 게임을 저장했고 다음 방문에 복원합니다.');}catch(e){try{store.disable();}catch{}throw e;}},$('saveEnable'));
+ confirm('이 기기에 게임을 저장할까요?','현재 진행을 지금 저장합니다. 이전 저장이 있으면 대체하므로 필요하면 먼저 저장 불러오기를 선택하세요. 이후 약 10초마다 자동 저장합니다. 다음 방문에는 저장을 읽어 자동 여행 OFF로 복원합니다. 게임 시간·재고·연구·설비·임무와 SHES 시뮬레이션 진행을 저장합니다. SHES는 운전 일시정지 및 안전 대기로 복원됩니다. 외부 전송은 없으며 이 브라우저를 지우면 저장도 삭제됩니다.',()=>{store.enable();try{store.save(game.snapshot());enabled=true;startTimer();message('자동 저장을 켰습니다. 현재 게임을 저장했고 다음 방문에 복원합니다.');}catch(e){try{store.disable();}catch{}throw e;}},$('saveEnable'));
 };
 $('saveNow').onclick=()=>{if(saveNow())startTimer();};
 $('saveLoad').onclick=()=>{try{const next=store.load();confirm('저장된 게임으로 돌아갈까요?','현재 진행을 저장된 진행으로 교체합니다. 생활 일과는 비우고 자동 여행 OFF로 복원하며, 진행 임무는 남은 시간을 이어 갑니다.',()=>applySaved(next),$('saveLoad'));}catch{message('저장을 읽지 못했습니다. 현재 게임을 바꾸지 않았습니다. 파일 백업이나 전체 삭제를 사용할 수 있어요.');}};
 $('saveDelete').onclick=()=>confirm('이 브라우저의 게임 저장을 삭제할까요?','이 앱의 저장과 저장 동의를 삭제합니다. 현재 열린 게임은 계속되며 다시 켜기 전까지 자동 저장하지 않습니다. 다른 앱의 데이터와 내려받은 파일은 건드리지 않습니다.',()=>{enabled=false;stop();store?.deleteAll();message('이 앱의 브라우저 저장과 동의를 삭제했습니다. 현재 게임은 메모리에만 남습니다.');},$('saveDelete'));
-$('saveExport').onclick=()=>{try{const text=encodeSave(game.snapshot()),blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MarieWorld_game_v2.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('게임 JSON 백업을 내려받았습니다. 이 파일은 직접 보관해 주세요.');}catch{message('게임을 백업하지 못했습니다. 현재 진행은 바뀌지 않았습니다.');}};
+$('saveExport').onclick=()=>{try{const text=encodeSave(game.snapshot()),blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`MarieWorld_game_v${SAVE_VERSION}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('게임 JSON 백업을 내려받았습니다. 이 파일은 직접 보관해 주세요.');}catch{message('게임을 백업하지 못했습니다. 현재 진행은 바뀌지 않았습니다.');}};
 $('saveImport').addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;
  try{if(file.size>MAX_SAVE_BYTES)throw new Error('File too large');pending=decodeSave(await file.text());const next=pending;confirm('검증한 게임 파일을 불러올까요?',`게임 DAY ${next.day}, ${next.mode==='survival'?'생존 탐험':'힐링'} 모드, 소재 ${next.progress.materials}, 설비 ${Object.keys(next.modules.installed).length}개입니다. 현재 진행을 교체하며 자동 여행 OFF와 생활 일과 대기로 복원합니다.`,()=>applySaved(next),$('saveImport'));}

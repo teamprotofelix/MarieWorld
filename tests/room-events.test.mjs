@@ -265,7 +265,7 @@ test("new code and core CSS are in the versioned offline cache without new stora
     sw + ";globalThis.paths=ASSETS;globalThis.version=VERSION",
     ctx,
   );
-  assert.equal(ctx.version, "marie-v2-sae-01");
+  assert.equal(ctx.version, "marie-v3-shes-hecc");
   for (const path of [
     "room-events.js",
     "room-models.js",

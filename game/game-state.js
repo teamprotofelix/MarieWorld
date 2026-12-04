@@ -1,3 +1,4 @@
+import { createShes } from './shes-model.js';
 import { ROOM_IDS, RESOURCE_IDS, exact, validateEvent } from './game-events.js';
 
 export const SCHEMA_VERSION = 2;
@@ -28,7 +29,7 @@ export function createGameState(legacy = DEFAULT_LEGACY, { newEconomy = false } 
   return freeze({ schemaVersion: SCHEMA_VERSION, scope: 'play-session', day: v.day, minute: v.minute, mode: 'healing', stats: v.stats,
     crew: { marie: { room: v.room, action: 'idle', lastActionRoom: null } }, missions: {}, exploration: { sequence: 0, active: null, history: [] }, research: { points: 0, unlocked: [] },
     modules: { baseRooms: [...ROOM_IDS], installed: {} }, resources: { amounts: { ...v.stats }, lastRescueAt: null }, progress: { materials: 8 }, session: { auto: v.auto, speed: v.speed, destination: v.destination, feed: v.feed },
-    features: { newEconomy }, playLog: [], processedEventIds: [] });
+    features: { newEconomy }, shes: createShes(), playLog: [], processedEventIds: [] });
 }
 export function legacySnapshot(state) {
   return freeze(structuredClone({ day: state.day, minute: state.minute, stats: state.stats, room: state.crew.marie.room,

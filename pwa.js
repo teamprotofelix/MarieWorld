@@ -11,7 +11,7 @@
  function installed(){return matchMedia('(display-mode: standalone)').matches || navigator.standalone===true}
  function instructions(){
    const apple=/iPad|iPhone|iPod/.test(navigator.userAgent);
-   if(installed())return '이미 설치된 Marie World 앱으로 접속하셨습니다. ✦';
+   if(installed())return '이미 설치된 Asteria-II 앱으로 접속하셨습니다. ✦';
    if(apple)return 'Safari의 공유 버튼(□↑)을 누르고 “홈 화면에 추가”를 선택하세요.';
    return 'Chrome 또는 Edge 브라우저 메뉴에서 “앱 설치” 또는 “홈 화면에 추가”를 선택하세요.';
  }

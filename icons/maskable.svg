@@ -1,42 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="우주선에 앉아 있는 마리">
-<defs>
-  <linearGradient id="space" x2="1" y2="1"><stop stop-color="#0d2451"/><stop offset=".62" stop-color="#343680"/><stop offset="1" stop-color="#6949a3"/></linearGradient>
-  <linearGradient id="hull" x2=".15" y2="1"><stop stop-color="#fffaf6"/><stop offset=".58" stop-color="#c9def1"/><stop offset="1" stop-color="#85aec9"/></linearGradient>
-  <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#6cdbef"/><stop offset=".6" stop-color="#2575b5"/><stop offset="1" stop-color="#132d76"/></linearGradient>
-  <linearGradient id="hair" x2="0" y2="1"><stop stop-color="#fffefb"/><stop offset=".65" stop-color="#d7e3ff"/><stop offset="1" stop-color="#9ee7ea"/></linearGradient>
-  <linearGradient id="flame" x2="1"><stop stop-color="#fff1b0"/><stop offset=".6" stop-color="#79e5ff"/><stop offset="1" stop-color="#7f74ff"/></linearGradient>
-  <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
-  <clipPath id="rounded"><rect x="0" y="0" width="512" height="512" rx="114"/></clipPath>
-</defs>
-<g clip-path="url(#rounded)" transform="translate(64 64) scale(.75)">
- <rect x="-100" y="-100" width="712" height="712" fill="url(#space)"/>
- <ellipse cx="402" cy="105" rx="178" ry="90" fill="#dd8aff" opacity=".16" filter="url(#glow)"/>
- <path d="M0 355Q120 295 248 379T512 352V512H0Z" fill="#244e9f" opacity=".38"/>
- <g fill="#f8f1ba"><circle cx="73" cy="102" r="4"/><circle cx="439" cy="158" r="5"/><circle cx="404" cy="60" r="4"/><circle cx="110" cy="255" r="3"/><circle cx="464" cy="318" r="3"/></g>
- <g fill="#ffefb6"><path d="m93 64 9 21 21 9-21 9-9 21-9-21-21-9 21-9z"/><path d="m435 89 6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/></g>
- <g transform="translate(0 0)">
-  <path d="M90 333q-65 18-69 75l92-27z" fill="#97c2ee" stroke="#0a265c" stroke-width="10"/>
-  <path d="M421 326q73 5 80 67l-101-10z" fill="#91c7ed" stroke="#0a265c" stroke-width="10"/>
-  <path d="M141 398q-13 40-4 79l49-12 10-43z" fill="url(#flame)" opacity=".9"/>
-  <path d="M350 408q12 29 9 70l-55-13-6-40z" fill="url(#flame)" opacity=".9"/>
-  <path d="M101 311c25-68 71-91 152-99 79-9 151 17 178 93l-19 130q-140 72-298 0z" fill="url(#hull)" stroke="#19365e" stroke-width="11"/>
-  <ellipse cx="263" cy="312" rx="130" ry="100" fill="url(#glass)" stroke="#183c68" stroke-width="12"/>
-  <path d="M155 301q28-53 101-66 59-8 112 36-18-11-54-12-86-2-134 60z" fill="#d8fbff" opacity=".4"/>
-  <!-- Marie with silver aqua hair in cockpit -->
-  <path d="M189 344q-37-108 15-148 47-37 97 0 55 39 19 151-23 32-45 34l-59-3z" fill="url(#hair)" stroke="#7189b7" stroke-width="5"/>
-  <path d="M194 336q-23-57-5-105 15-49 63-54 59-3 76 62 5 46-15 99l-27-15-66 9z" fill="url(#hair)"/>
-  <path d="M204 270c-1-50 30-79 71-75 41 3 59 42 52 85q-9 56-59 69-50-12-64-79z" fill="#f8d4c9"/>
-  <path d="M183 262q14-71 83-76 73 11 69 82l-21-26-25-14-4 23-18-29-31 26-10-15z" fill="url(#hair)" stroke="#afc6e8" stroke-width="3"/>
-  <ellipse cx="237" cy="274" rx="11" ry="14" fill="#3aa8d9"/><ellipse cx="286" cy="274" rx="11" ry="14" fill="#3aa8d9"/>
-  <circle cx="240" cy="268" r="4" fill="#fff"/><circle cx="289" cy="268" r="4" fill="#fff"/>
-  <ellipse cx="222" cy="296" rx="13" ry="6" fill="#eea9af" opacity=".65"/><ellipse cx="301" cy="296" rx="13" ry="6" fill="#eea9af" opacity=".65"/>
-  <path d="M253 308q10 12 22 0" fill="none" stroke="#9b4962" stroke-width="4" stroke-linecap="round"/>
-  <path d="m304 206 10-15 14 17 17 5-17 10-9 17-9-18-15-9z" fill="#ffdb82" stroke="#8d79b9" stroke-width="3"/>
-  <path d="M182 331q82 45 155 0l-9 44q-69 35-135 1z" fill="#232a51"/>
-  <path d="m256 345 16 0-8 17z" fill="#aaf5f3"/>
-  <path d="M128 368q125 39 271 0l9 58q-143 71-290 0z" fill="url(#hull)" stroke="#1b396a" stroke-width="8"/>
-  <circle cx="152" cy="401" r="13" fill="#1c467f"/><circle cx="372" cy="401" r="13" fill="#1c467f"/>
-  <path d="m226 406 9-17 10 17 18 4-16 9-8 18-9-18-17-9z" fill="#ffcf79"/>
- </g>
- 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#102342"/><circle cx="512" cy="520" r="350" fill="#162e51"/><g transform="translate(194 194) scale(.62)">
+  <defs>
+    <linearGradient id="shell" x2=".23" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff"/><stop offset=".46" stop-color="#e9f7ff"/><stop offset=".78" stop-color="#a1b9da"/><stop offset="1" stop-color="#667cae"/>
+    </linearGradient>
+    <linearGradient id="trim" x2=".25" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#66c6ff"/><stop offset=".51" stop-color="#2d6bb5"/><stop offset="1" stop-color="#193668"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".66" cy=".82" r=".81" gradientUnits="objectBoundingBox">
+      <stop stop-color="#49e8ff"/><stop offset=".4" stop-color="#1975ce"/><stop offset=".83" stop-color="#232d70"/><stop offset="1" stop-color="#141e49"/>
+    </radialGradient>
+    <radialGradient id="plume">
+      <stop stop-color="#e5ffff"/><stop offset=".26" stop-color="#9cfff0"/><stop offset=".58" stop-color="#25dce6" stop-opacity=".8"/><stop offset="1" stop-color="#367dff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x2=".9" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#89eeff" stop-opacity=".98"/><stop offset="1" stop-color="#5499fa" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="232" cy="562" rx="180" ry="91" fill="url(#plume)" transform="rotate(-8 232 562)"/>
+    <path d="M337 520q-88-10-201 63 96 19 207 7Z" fill="#52eff1" opacity=".54"/>
+    <path d="M333 541q-63 1-140 32 70 10 144-3Z" fill="#d4fff8"/>
+    <path d="M424 456 301 282q-32-37-118-35-37 1-22 28l77 179Z" fill="url(#trim)" stroke="#223b67" stroke-width="14"/>
+    <path d="M393 427 287 294q-25-33-98-33l70 153Z" fill="url(#shell)"/>
+    <path d="m196 271 54 3 36 43-57-9Z" fill="#ff9fd3"/>
+    <path d="M335 505q-66 7-70 56l10 42q14 35 70 23l53-36-8-74Z" fill="url(#trim)" stroke="#233b66" stroke-width="13"/>
+    <path d="M341 500q-53 71 2 121c72 64 264 111 413 86 107-19 153-68 150-115-5-72-118-169-218-207-134-50-283-17-347 115Z" fill="url(#shell)" stroke="#263d68" stroke-width="17"/>
+    <path d="M353 582q153 79 410 56 96-12 132-46 17 59-53 94-106 52-274 23-136-22-225-90Z" fill="url(#trim)"/>
+    <path d="M393 501q-116-53-220-36-28 6-8 28 70 63 191 68Z" fill="url(#shell)" stroke="#30487d" stroke-width="12"/>
+    <path d="M174 480q22-6 48-3l49 43q-54-9-97-40Z" fill="#faabd5"/>
+    <path d="M478 616q-65 14-118 82l-43 62q-14 23 13 25 76-7 140-46l88-70Z" fill="url(#shell)" stroke="#30487d" stroke-width="14"/>
+    <path d="M339 761q24-39 57-65l24 3-42 45Z" fill="#ff9bc8"/>
+    <path d="M533 656q35 18 60 37" fill="none" stroke="#6279a4" stroke-width="10"/>
+    <path d="M587 415q91-46 203 24 63 40 95 110 15 41-31 44-109 15-224-26-63-23-72-64-12-47 29-88Z" fill="url(#glass)" stroke="#4a6193" stroke-width="16"/>
+    <path d="M597 439q87-40 176 10 51 30 81 72-75-47-144-58-64-9-122 17 3-24 9-41Z" fill="url(#sheen)"/>
+    <path d="M619 432q60-24 126 0" stroke="#e3f7ff" stroke-width="7" fill="none" opacity=".8"/>
+    <path d="M643 577q96 43 211 26" stroke="#e8f7ff" stroke-width="5" fill="none" opacity=".8"/>
+    <ellipse cx="464" cy="572" rx="73" ry="76" fill="url(#trim)" stroke="#425b88" stroke-width="18" transform="rotate(-14 464 572)"/>
+    <ellipse cx="464" cy="572" rx="46" ry="48" fill="#193459" stroke="#a4d9ef" stroke-width="10"/>
+    <ellipse cx="464" cy="572" rx="26" ry="27" fill="#60fff2" stroke="#1aa7ce" stroke-width="7"/>
+    <path d="m577 590 62 8 5 14-62-8Z" fill="#60fff2" stroke="#46668f" stroke-width="7"/>
+    <path d="m830 627 42-15-9 18-43 15Z" fill="#83fbff"/>
+    <path d="m747 669 50-3-13 12-44 3Z" fill="#f9adcf"/>
+    <path d="M509 412q22-49 83-51l51 16q-65-3-88 26Z" fill="url(#trim)" stroke="#30487d" stroke-width="8"/>
+  </g>
 </g></svg>
