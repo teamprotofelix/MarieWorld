@@ -1,0 +1,121 @@
+.sae-panel {
+  margin: 0 20px 20px;
+  overflow: hidden;
+  border: 1px solid #91b9ec45;
+  border-radius: 20px;
+  background: #0a162b;
+}
+#roomModal:has(#roomEvent:not([hidden])) .sae-panel { display: none; }
+.sae-hero { position: relative; isolation: isolate; }
+.sae-hero img, .sae-archive-body > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.sae-hero-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 36px 20px 14px;
+  background: linear-gradient(transparent, #071122f5 65%);
+}
+.sae-hero-caption h2 { margin: 2px 0; line-height: 1.25; font-size: clamp(1.05rem, 4vw, 1.6rem); }
+.sae-hero-caption p, .sae-body h3, .sae-instruments p, .sae-controls p { margin: 0; }
+.sae-hero-caption p:last-child { color: #c7d6ec; font-size: .82rem; }
+.sae-body { padding: clamp(12px, 3.5vw, 22px); }
+.sae-canon {
+  margin: 0 0 14px;
+  width: fit-content;
+  border-radius: 9px;
+  background: #383246;
+  color: #ffe0ab;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+.sae-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.sae-core {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(ellipse, #273b6c, #0b172d 66%);
+}
+.sae-core::before {
+  content: '';
+  position: absolute;
+  inset: 21%;
+  border: 1px solid #9ab8ff66;
+  border-radius: 50%;
+  box-shadow: 0 0 40px #92a1ff55, inset 0 0 40px #92a1ff55;
+  z-index: -1;
+}
+.sae-core img, .sae-core canvas { grid-area: 1 / 1; width: 100%; height: auto; }
+.sae-core:has(canvas:not([hidden])) img { visibility: hidden; }
+.sae-panel[data-active-mode=high] canvas { filter: brightness(1.16) hue-rotate(17deg); }
+.sae-panel[data-active-mode=power] canvas { filter: hue-rotate(-32deg); }
+.sae-panel[data-active-mode=emergency] .sae-core { background: radial-gradient(ellipse, #4e2b38, #141424 66%); }
+.sae-panel[data-active-mode=emergency] .sae-core img { filter: saturate(.35) brightness(.72); }
+.sae-panel[data-active-mode=emergency] #saeModeStatus { color: #ffc2a9; }
+.sae-instruments p { color: #b7e9ff; font-weight: 700; }
+.sae-readings { display: grid; gap: 4px; margin: 8px 0 14px; }
+.sae-readings > div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid #b9daf126; }
+.sae-readings dt { color: #c7d6ec; }
+.sae-readings dd { margin: 0; font-variant-numeric: tabular-nums; }
+.sae-controls, .sae-blueprint, .sae-principles, .sae-archive {
+  margin: 10px 0 0;
+  padding: 12px;
+  border: 1px solid #91b9ec45;
+  border-radius: 12px;
+}
+.sae-controls { background: #111e36; }
+.sae-controls p { margin-top: 6px; color: #c7d6ec; }
+.sae-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sae-buttons :is(button, a) { min-height: 44px; }
+.sae-buttons a { display: inline-flex; align-items: center; text-decoration: none; }
+.sae-buttons [aria-pressed=true] { border-color: #91dcff; background: #23476c; color: #fff; }
+.sae-buttons [data-mode=emergency] { border-color: #ed997e; color: #ffd5c5; }
+.sae-buttons [data-mode=emergency][aria-pressed=true] { background: #5a2830; }
+.sae-buttons button:disabled { opacity: .5; cursor: default; }
+.sae-blueprint summary, .sae-principles summary, .sae-archive summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.sae-blueprint-viewport {
+  margin-top: 10px;
+  max-height: min(65vh, 500px);
+  overflow: auto;
+  border: 1px solid #91b9ec45;
+  border-radius: 8px;
+  background: #09182d;
+}
+.sae-blueprint-viewport img { display: block; width: 100%; height: auto; }
+.sae-blueprint-viewport[data-scale="1"] img { width: 160%; max-width: none; }
+.sae-blueprint-viewport[data-scale="2"] img { width: 240%; max-width: none; }
+.sae-blueprint-viewport[data-scale="3"] img { width: 360%; max-width: none; }
+.sae-concepts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.sae-concepts li { padding-left: 8px; border-left: 2px solid #7f94df; }
+.sae-concepts p { margin: 2px 0 0; }
+.sae-principles blockquote { margin: 12px 0 0; padding-left: 10px; border-left: 2px solid #7f94df; }
+.sae-principles blockquote em { display: block; }
+.sae-archive-body { padding-top: 10px; }
+.sae-archive-body > img { max-width: 760px; border-radius: 10px; }
+
+@media (max-width: 500px) {
+  .sae-panel { margin-inline: 10px; }
+  .sae-hero-caption { position: static; padding: 12px; background: #111e36; }
+  .sae-dashboard, .sae-concepts { grid-template-columns: minmax(0, 1fr); }
+  .sae-core { width: min(100%, 245px); justify-self: center; }
+}
