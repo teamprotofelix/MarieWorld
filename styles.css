@@ -33,3 +33,15 @@
 #mapStage[hidden] .sprite,#mapStage[hidden] #moodEmote{animation-play-state:paused}
 @media(max-width:720px){.view-switch{margin:0 10px 12px}.view-switch button{font-size:10px;letter-spacing:0}.flight-heading{padding:18px 16px}.flight-heading h2{font-size:21px}.flight-heading .eyebrow{font-size:7px;letter-spacing:1px}.flight-live{font-size:7px}.flight-dashboard{padding:14px 13px}.flight-metrics{gap:5px}.flight-metrics b{font-size:14px}.flight-metrics>div{padding-left:5px}.flight-caption{align-items:start;gap:8px}.flight-speech{gap:10px;padding:10px}.flight-speech p{font-size:11px}.flight-overlay{inset:auto 12px 10px}.flight-overlay>span:last-child{font-size:6px;letter-spacing:0}.flight-viewport canvas{height:320px}}
 @media(max-width:359px){.flight-live{display:none}.flight-metrics>div:last-child b{font-size:10px}.view-switch button{font-size:9px}}
+
+/* The ship artwork, hotspots and walking sprite share the same 4:3 plane. */
+.map-frame{position:relative;width:100%;aspect-ratio:4/3}
+.map-fullscreen-toggle{position:absolute;z-index:9;top:10px;right:10px;background:#101e35e8;color:#ecf6ff;padding:.54rem .72rem}
+.map-fullscreen{display:grid;place-items:center;width:100%;height:100%;background:#060d1b;overflow:hidden;padding:44px 0 18px}
+.map-fullscreen .map-frame{width:min(100%,var(--map-fit,100%))}
+.map-fullscreen .map-fullscreen-toggle{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+.map-fullscreen-fallback{position:fixed;inset:0;z-index:999;width:100vw;height:100dvh}
+body.map-view-expanded{overflow:hidden}
+#mapStage.map-fullscreen #roomModal{z-index:10}
+.bridge-link{white-space:nowrap}
+@media(max-width:480px){.map-fullscreen-toggle{font-size:.7rem;padding:.35rem .48rem}}

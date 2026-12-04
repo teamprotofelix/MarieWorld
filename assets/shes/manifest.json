@@ -1,0 +1,252 @@
+{
+  "assets/shes/hecc/blueprint.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 129748,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/hecc/control-room.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 199164,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/hecc/core-loop.webp": {
+    "width": 3072,
+    "height": 2304,
+    "bytes": 152832,
+    "frames": 12,
+    "source": "Original Blender 4.3 render",
+    "method": "Fixed camera orbit sequence",
+    "frameWidth": 768,
+    "frameHeight": 768,
+    "columns": 4
+  },
+  "assets/shes/hecc/core-standby.webp": {
+    "width": 768,
+    "height": 768,
+    "bytes": 16852,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/hecc/thumbnail.webp": {
+    "width": 640,
+    "height": 360,
+    "bytes": 24642,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/mde-05/blueprint.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 130656,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/mde-05/core-loop.webp": {
+    "width": 3072,
+    "height": 2304,
+    "bytes": 155358,
+    "frames": 12,
+    "source": "Original Blender 4.3 render",
+    "method": "Fixed camera orbit sequence",
+    "frameWidth": 768,
+    "frameHeight": 768,
+    "columns": 4
+  },
+  "assets/shes/mde-05/core-standby.webp": {
+    "width": 768,
+    "height": 768,
+    "bytes": 16960,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/mde-05/engine-room.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 176480,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/mde-05/thumbnail.webp": {
+    "width": 640,
+    "height": 360,
+    "bytes": 23454,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sbe-02/blueprint.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 121776,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sbe-02/core-loop.webp": {
+    "width": 3072,
+    "height": 2304,
+    "bytes": 132852,
+    "frames": 12,
+    "source": "Original Blender 4.3 render",
+    "method": "Fixed camera orbit sequence",
+    "frameWidth": 768,
+    "frameHeight": 768,
+    "columns": 4
+  },
+  "assets/shes/sbe-02/core-standby.webp": {
+    "width": 768,
+    "height": 768,
+    "bytes": 14962,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sbe-02/engine-room.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 188002,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sbe-02/thumbnail.webp": {
+    "width": 640,
+    "height": 360,
+    "bytes": 22100,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sde-04/blueprint.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 134284,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sde-04/core-loop.webp": {
+    "width": 3072,
+    "height": 2304,
+    "bytes": 158758,
+    "frames": 12,
+    "source": "Original Blender 4.3 render",
+    "method": "Fixed camera orbit sequence",
+    "frameWidth": 768,
+    "frameHeight": 768,
+    "columns": 4
+  },
+  "assets/shes/sde-04/core-standby.webp": {
+    "width": 768,
+    "height": 768,
+    "bytes": 17292,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sde-04/engine-room.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 178060,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sde-04/thumbnail.webp": {
+    "width": 640,
+    "height": 360,
+    "bytes": 23428,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sze-03/blueprint.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 128826,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sze-03/core-loop.webp": {
+    "width": 3072,
+    "height": 2304,
+    "bytes": 142022,
+    "frames": 12,
+    "source": "Original Blender 4.3 render",
+    "method": "Fixed camera orbit sequence",
+    "frameWidth": 768,
+    "frameHeight": 768,
+    "columns": 4
+  },
+  "assets/shes/sze-03/core-standby.webp": {
+    "width": 768,
+    "height": 768,
+    "bytes": 15466,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sze-03/engine-room.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 154156,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/shes/sze-03/thumbnail.webp": {
+    "width": 640,
+    "height": 360,
+    "bytes": 21468,
+    "frames": 1,
+    "source": "Original Blender 4.3 render",
+    "method": "Procedural scene render"
+  },
+  "assets/sae-01/blueprint.webp": {
+    "width": 2560,
+    "height": 1440,
+    "bytes": 243422,
+    "frames": 1,
+    "source": "Existing SAE-01 assets",
+    "method": "Reused in place"
+  },
+  "assets/sae-01/core-loop.webp": {
+    "width": 3072,
+    "height": 2304,
+    "bytes": 1166126,
+    "frames": 12,
+    "source": "Existing SAE-01 assets",
+    "method": "Reused in place",
+    "frameWidth": 768,
+    "frameHeight": 768,
+    "columns": 4
+  },
+  "assets/sae-01/core-standby.webp": {
+    "width": 768,
+    "height": 768,
+    "bytes": 142652,
+    "frames": 1,
+    "source": "Existing SAE-01 assets",
+    "method": "Reused in place"
+  },
+  "assets/sae-01/engine-room.webp": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 438374,
+    "frames": 1,
+    "source": "Existing SAE-01 assets",
+    "method": "Reused in place"
+  }
+}
