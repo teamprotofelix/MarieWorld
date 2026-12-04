@@ -201,17 +201,23 @@ function show(item, focus = true) {
 }
 
 function report(state) {
-  const last = state.log.at(-1);
-  if (!state.running) return 'E, 모의 운용 대기. 시작 버튼을 누르십시오.';
-  if (state.mode === 'EMERGENCY') return 'E, 신규 기관을 격리했습니다. 예비 동력에서 생명 유지 공급을 우선합니다.';
+  const last = state.log.findLast(entry => entry.code !== 'shortage' && entry.code !== 'recovered');
+  if (state.mode === 'EMERGENCY') {
+    const sources = [state.grid.reserve > 0 && '예비 동력', state.grid.discharge > 0 && '완충 저장'].filter(Boolean);
+    const prefix = state.running ? 'E, 전체 비상 정지.' : 'E, 일시정지 상태에서 전체 비상 정지.';
+    return sources.length ? `${prefix} 우선 배분 전원은 ${sources.join(' 및 ')}입니다.` : `${prefix} 가용 비상 전원이 없습니다.`;
+  }
   if (last?.code === 'fault' || last?.code === 'isolate') {
     return `E, ${ENGINES[last.value].code} 격리. HECC가 가용 동력을 평가합니다.`;
   }
+  if (!state.running) return 'E, 모의 운용 대기. 시작 버튼을 누르십시오.';
   if (state.requested === 5 && !state.permit) return 'MDE-05 연결 대기. 모의 이용 권한을 확인하십시오.';
   if (state.grid.shortage > 0) return '에너지 수요가 공급을 초과합니다. 격리와 생명 유지부터 배분합니다.';
   if (state.requested > state.active) return `Level ${state.requested} 준비 중. 가용 공급망을 유지합니다.`;
   if (state.saeProfile === 'cruise' && supplying(state.engines[0])) return 'E, SAE-01 순항 모드가 준비되었습니다.';
-  if (state.active === 0) return '예비 동력원이 함선 필수 시설에 공급 중입니다.';
+  if (state.active === 0 && state.grid.reserve > 0) return '예비 동력원이 함선 필수 시설에 공급 중입니다.';
+  if (state.active === 0 && state.grid.discharge > 0) return '완충 저장 에너지가 함선 필수 시설에 공급 중입니다.';
+  if (state.active === 0) return 'E, 대기 중입니다. 현재 에너지 공급이 없습니다.';
   return `E, Level ${state.active} 공급망 안정. 가상 에너지 흐름을 확인하십시오.`;
 }
 function setInput(selector, value, disabled = false) {

@@ -20,7 +20,7 @@ async function localServer() {
       if (!file.startsWith(root + sep)) throw new Error('Not a fixture file');
       let bytes = await readFile(file);
       if (revisedWorker && pathname === '/sw.js') {
-        bytes = bytes.toString().replace('marie-v3-shes-hecc', 'marie-v3-shes-hecc-qa-update');
+        bytes = bytes.toString().replace('marie-v3-shes-hecc-2', 'marie-v3-shes-hecc-2-qa-update');
       }
       response.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
       response.end(bytes);
@@ -115,7 +115,25 @@ async function launch() {
         await page.locator('[data-action=bp-in]').click();
         assert.equal(await page.locator('.shes-bp-image').getAttribute('data-scale'), '1.5');
         await page.locator('[data-action=controls]').click();
-        await page.locator('[data-action=stop]').click();
+        await page.locator('.shes-rooms [data-room-id=hecc]').click();
+        await page.locator('[data-action=run]').click();
+        assert.ok(await page.locator('[data-bus][data-active=true]').count() > 0);
+        const safety = await page.locator('[data-action=stop]').evaluate(button => {
+          const read = index => document.querySelector(`[data-metric="${index}"]`).textContent;
+          const before = [read(8), read(9)];
+          button.click();
+          return {
+            before, after: [read(8), read(9)], supply: read(1), reserve: read(3),
+            activeBuses: document.querySelectorAll('[data-bus][data-active=true]').length,
+          };
+        });
+        assert.deepEqual(safety.after, safety.before);
+        assert.equal(safety.supply, '0 EU/s');
+        assert.ok(parseInt(safety.reserve, 10) > 0);
+        assert.equal(safety.activeBuses, 0);
+        await page.locator('.shes-scene').scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => document.querySelector('.shes-scene').style.getPropertyValue('--output') === '0');
+        assert.match(await page.locator('[data-marie]').textContent(), /일시정지.*예비 동력/);
         assert.match(await page.locator('[data-health]').textContent(), /전체 비상/);
       }
       assert.deepEqual(errors, []);
@@ -163,7 +181,7 @@ async function launch() {
       await updatePage.locator('#pwaUpdateBtn').click();
       await updatePage.waitForFunction(async () => {
         const names = await caches.keys();
-        return names.includes('marie-v3-shes-hecc-qa-update') && !names.includes('marie-v3-shes-hecc');
+        return names.includes('marie-v3-shes-hecc-2-qa-update') && !names.includes('marie-v3-shes-hecc-2');
       });
       await updated.setOffline(true);
       await updatePage.reload();

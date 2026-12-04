@@ -134,6 +134,9 @@ export function commandShes(state, { type, value, index }) {
     default: return state;
   }
   next.active = next.engines.reduce((level, item, i) => isActive(item) ? i + 1 : level, 0);
+  const emergencyStop = next.mode === 'EMERGENCY' && state.mode !== 'EMERGENCY';
+  const newIsolation = next.engines.some((item, i) => locked(item) && !locked(state.engines[i]));
+  if (emergencyStop || newIsolation) updateTelemetry(next, currentDemand(next));
   return next;
 }
 
@@ -196,7 +199,14 @@ function transition(state, i, wanted) {
   engine.stable = limit === 100 ? 98 : 99;
 }
 
-function distribute(state, demand) {
+function currentDemand(state) {
+  const demand = [...SCENARIOS[state.scenario].demand];
+  demand[7] = Math.min(demand[7], S.bufferMax - state.storage);
+  return demand;
+}
+
+// Compute live rates with current stocks. Only a simulation tick settles the amounts.
+function updateTelemetry(state, demand) {
   const previouslyShort = state.grid.shortage > 0;
   const requested = sum(demand);
   const grid = blankGrid();
@@ -216,34 +226,29 @@ function distribute(state, demand) {
     remaining -= gross - loss;
   }
   grid.reserve = Math.min(state.reserve, S.reserveRate, Math.max(0, remaining - demand[7]));
-  state.reserve -= grid.reserve;
   grid.discharge = Math.min(state.storage, S.bufferRate, Math.max(0, remaining - grid.reserve - demand[7]));
-  state.storage -= grid.discharge;
+  let storageRoom = S.bufferMax - state.storage + grid.discharge;
   let budget = grid.supply - grid.loss + grid.reserve + grid.discharge;
   for (const [i, amount] of demand.entries()) {
-    const delivered = Math.min(budget, amount, i === 7 ? (grid.discharge ? 0 : S.bufferMax - state.storage) : Infinity);
+    const delivered = Math.min(budget, amount, i === 7 ? (grid.discharge ? 0 : storageRoom) : Infinity);
     budget -= delivered;
     grid.allocated[i] = delivered;
-    if (i === 7) state.storage += delivered;
+    if (i === 7) storageRoom -= delivered;
     else grid.shortage += amount - delivered;
   }
-  const surplus = Math.min(S.bufferMax - state.storage, budget);
-  state.storage += surplus;
+  const surplus = Math.min(storageRoom, budget);
   grid.allocated[7] += surplus;
   grid.loss += budget - surplus;
   state.grid = grid;
   if (previouslyShort !== (grid.shortage > 0)) record(state, grid.shortage ? 'shortage' : 'recovered');
-  state.history.push([grid.demand, grid.supply - grid.loss + grid.reserve]);
-  if (state.history.length > S.historyLength) state.history.shift();
+  return grid;
 }
 
 export function stepShes(state) {
   if (!state.running) return state;
   const next = structuredClone(state);
   next.elapsed++;
-  const demand = [...SCENARIOS[next.scenario].demand];
-  demand[7] = Math.min(demand[7], S.bufferMax - next.storage);
-  // A finite store cannot be both charging and supplying the same deficit.
+  const demand = currentDemand(next);
   const demandNow = sum(demand);
   const prediction = demandNow + Math.max(0, Math.round((demandNow - next.forecast) / 4));
   next.forecast = Math.round((next.forecast + demandNow) / 2);
@@ -261,7 +266,11 @@ export function stepShes(state) {
     transition(next, i, available(next, i) && (next.requested > i && chosen || retainedForCooldown));
   });
   next.active = next.engines.reduce((level, engine, i) => isActive(engine) ? i + 1 : level, 0);
-  distribute(next, demand);
+  const grid = updateTelemetry(next, demand);
+  next.reserve -= grid.reserve;
+  next.storage += grid.allocated[7] - grid.discharge;
+  next.history.push([grid.demand, grid.supply - grid.loss + grid.reserve]);
+  if (next.history.length > S.historyLength) next.history.shift();
   return next;
 }
 

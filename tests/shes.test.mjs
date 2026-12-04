@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 import { createGameState } from '../game/game-state.js';
 import { encodeSave, decodeSave } from '../game/save-manager.js';
 import { commandShes, createShes, stepShes } from '../game/shes-model.js';
-import { DEFAULT_CANON, SETTINGS } from '../game/shes-catalog.js';
+import { DEFAULT_CANON, SCENARIOS, SETTINGS } from '../game/shes-catalog.js';
 
 const command = (s, type, value, index) => commandShes(s, { type, value, index });
 const ticks = (s, count) => {
@@ -47,6 +47,8 @@ test('a failed auto engine is isolated; a higher engine covers lost capacity', (
   s = command(s, 'fault', undefined, 0);
   assert.equal(s.engines[0].status, 'EMERGENCY');
   assert.equal(s.engines[0].produced, 0);
+  assert.equal(s.grid.supply, 0);
+  assert.ok(s.grid.reserve > 0);
   assert.strictEqual(command(s, 'reset', undefined, 0), s);
   s = ticks(s, 8);
   assert.equal(s.engines[0].status, 'ISOLATED');
@@ -125,6 +127,8 @@ test('SAE presets control the single live engine instance and canonical state re
   assert.equal(s.engines[0].status, 'ONLINE');
   s = command(s, 'sae', 'emergency');
   assert.equal(s.engines[0].status, 'EMERGENCY');
+  assert.equal(s.grid.supply, 0);
+  assert.ok(s.grid.reserve > 0);
   assert.strictEqual(command(s, 'sae', 'high'), s);
   assert.match(DEFAULT_CANON, /Level 0.*최초 점화 보류/);
 });
@@ -149,6 +153,102 @@ test('existing v2 saves migrate; SHES progress round-trips with safe re-entry', 
   assert.deepEqual(saved.shes.history, shes.history);
   assert.equal(stepShes(saved.shes), saved.shes);
   assert.throws(() => encodeSave({ ...initial, shes: { ...shes, storage: -1 } }));
+});
+
+const fullPower = () => ticks(run(command(manual(5), 'permit', true)), 12);
+function assertLiveBalance(state) {
+  const { grid, engines } = state;
+  assert.equal(grid.supply, engines.reduce((total, engine) => total + engine.produced, 0));
+  assert.equal(grid.supply + grid.reserve + grid.discharge,
+    grid.allocated.reduce((total, load) => total + load, 0) + grid.loss);
+}
+function assertNoTick(before, after) {
+  for (const key of ['elapsed', 'reserve', 'storage', 'forecast', 'lowerFor']) {
+    assert.equal(after[key], before[key], key);
+  }
+  assert.deepEqual(after.history, before.history);
+}
+
+test('running emergency stop immediately replaces engine output with reserve dispatch', () => {
+  const before = fullPower();
+  assert.ok(before.grid.supply > 0);
+  const stopped = command(before, 'mode', 'EMERGENCY');
+  assert.equal(stopped.running, true);
+  assert.equal(stopped.active, 0);
+  assert.equal(stopped.grid.supply, 0);
+  assert.equal(stopped.grid.loss, 0);
+  assert.equal(stopped.grid.reserve, Math.min(SETTINGS.reserveRate, before.reserve));
+  assert.equal(stopped.grid.allocated[0], SCENARIOS[8].demand[0]);
+  assert.equal(stopped.grid.allocated[8], 0);
+  assert.ok(stopped.grid.shortage > 0);
+  assertLiveBalance(stopped);
+  assertNoTick(before, stopped);
+});
+
+test('emergency stop refreshes telemetry even while paused or when reserve is empty', () => {
+  const paused = run(fullPower());
+  for (const reserve of [paused.reserve, 0]) {
+    const before = { ...paused, reserve, storage: 20 };
+    const stopped = command(before, 'mode', 'EMERGENCY');
+    assert.equal(stopped.running, false);
+    assert.equal(stopped.grid.supply, 0);
+    assert.equal(stopped.grid.reserve, Math.min(SETTINGS.reserveRate, reserve));
+    assert.equal(stopped.grid.discharge, 20);
+    assert.strictEqual(stepShes(stopped), stopped);
+    assertLiveBalance(stopped);
+    assertNoTick(before, stopped);
+  }
+});
+
+test('individual isolation removes its output and redispatches surviving engines immediately', () => {
+  const before = fullPower();
+  const isolated = command(before, 'isolate', undefined, 0);
+  assert.ok(before.engines[0].net > 0);
+  assert.equal(isolated.engines[0].net, 0);
+  assert.equal(isolated.engines[0].produced, 0);
+  assert.equal(isolated.active, 5);
+  assert.ok(isolated.grid.supply < before.grid.supply);
+  assert.ok(isolated.grid.reserve + isolated.grid.discharge > before.grid.reserve + before.grid.discharge);
+  assertLiveBalance(isolated);
+  assertNoTick(before, isolated);
+
+  const faulted = command(before, 'scenario', 9);
+  assert.equal(faulted.engines[0].status, 'EMERGENCY');
+  assert.equal(faulted.grid.demand, SCENARIOS[9].demand.reduce((total, n) => total + n, 0));
+  assertLiveBalance(faulted);
+  assertNoTick(before, faulted);
+});
+
+test('revoking MDE permission immediately removes its output from all HECC rates', () => {
+  const before = run(fullPower());
+  assert.ok(before.engines[4].net > 0);
+  const revoked = command(before, 'permit', false);
+  assert.equal(revoked.permit, false);
+  assert.equal(revoked.active, 4);
+  assert.equal(revoked.engines[4].status, 'ISOLATED');
+  assert.equal(revoked.engines[4].produced, 0);
+  assert.equal(revoked.engines[4].net, 0);
+  assert.ok(revoked.grid.supply < before.grid.supply);
+  assert.ok(revoked.grid.shortage > before.grid.shortage);
+  assertLiveBalance(revoked);
+  assertNoTick(before, revoked);
+});
+
+test('repeated same-time safety commands charge inventory only on the next tick', () => {
+  const before = fullPower();
+  const faulted = command(before, 'fault', undefined, 0);
+  const stopped = command(faulted, 'mode', 'EMERGENCY');
+  assert.strictEqual(command(faulted, 'fault', undefined, 0), faulted);
+  assert.strictEqual(command(stopped, 'mode', 'EMERGENCY'), stopped);
+  const revoked = command(stopped, 'permit', false);
+  assert.strictEqual(command(revoked, 'permit', false), revoked);
+  assertLiveBalance(revoked);
+  assertNoTick(before, revoked);
+  const after = stepShes(revoked);
+  assert.equal(after.elapsed, before.elapsed + 1);
+  assert.equal(after.history.length, before.history.length + 1);
+  assert.equal(after.reserve, before.reserve - after.grid.reserve);
+  assert.equal(after.storage, before.storage + after.grid.allocated[7] - after.grid.discharge);
 });
 
 const read = path => readFile(new URL('../' + path, import.meta.url));
