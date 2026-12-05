@@ -1,111 +1,275 @@
-# Marie World — ASTÉRIA-2 v0.8
+<p align="center"><img src="icons/icon.svg" width="110" alt="Asteria-II app icon"></p>
 
-A fictional, relaxing idle exploration site about Marie and E traveling together in a small spaceship. Static public hosting planned at https://marie.moip.ai.kr .
+<h1 align="center">Marie World — ASTERIA-II</h1>
+<p align="center"><strong>A Small Ship, a Big Home.</strong></p>
+<p align="center">Live among the stars. Explore together. Make every voyage a story.</p>
+<p align="center"><a href="https://marie.moip.ai.kr/">Board ASTERIA-II</a> · <a href="#life-aboard">Explore the ship</a> · <a href="#shes--fictional-starship-engineering">SHES</a> · <a href="#illustrated-voyage-archive">Voyage journals</a></p>
 
-## Features
+<p align="center"><img src="assets/hero.webp" width="850" alt="Marie World science-fiction voyage artwork"></p>
 
-- Clickable overhead map with ten modules, animated walking sprite, automatic ship activities, three destinations and survival indicators.
-- Switch between the default ship map and an animated Canvas **FLIGHT VIEW**, with eight ship frames, layered stars, nebula, planets, constellations, comets, black holes and warp gates.
-- **AUTO PILOT** handles a gentle, safe flight; **MANUAL PILOT** supports arrows/WASD while the flight area has focus and touch direction buttons. Collect bright diamond fragments and avoid asteroids. A local shield recovers on failure; flight never drains the idle ship resources.
-- The top **자동 여행** switch independently controls the existing cabin clock, resources and destination progression. Changing destinations updates the flight HUD and the existing voyage log. Scenic flybys do not trigger additional travel costs.
-- Ten playable **room events** launch from each room modal: cockpit flight mission, hydroponic garden, recipe cooking, robot assembly, reactor timing, star memory, bedroom setup, cargo sorting, corridor patrol and tea brewing. Each has instructions, start, result, retry and return. Pause is shared, including automatic pause on tab hide/window blur.
-- A separate **E와 함께한 항해** collection adds the first voyage in 12 illustrated records with 16 supplied WebPs, a keyboard/touch detail reader, scoped day/night reading themes and a fixed canon snapshot. It does not change the original diary entries.
-- Ten **read-only, hand-authored fictional diaries** in `MARIE_DIARIES` in `app.js`; each entry includes a related room illustration. New stories are published through GitHub pull requests and site updates, **not** written or stored by visitors.
-- Prewritten interactive dialogue. No LLM, OpenAI API access, chat transmission, account or visitor database. Default play is in memory. Device auto-save/restore is explicitly opt-in, with validated JSON backup/import and app-only deletion.
-- Site art and sprites bundled in `assets/`; relative URLs work under GitHub Pages.
+## Welcome aboard
 
-## GitHub Pages publication
+**Marie World** is a cozy, fictional science-fiction spaceship life simulator and interactive story world following Marie and E as they travel together aboard a small starship, ASTERIA-II (also styled ASTÉRIA-2).
 
-1. Owner changes repository visibility to Public (Settings > General > Danger Zone), **after inspecting Git history and commit metadata**.
-2. Owner enables Settings > Pages > Build and deployment > Deploy from branch > `main` / `/(root)`.
-3. DNS at the administrator of `moip.ai.kr`: create **CNAME `marie` → `teamprotofelix.github.io`** (not the repository URL). The root `CNAME` file sets `marie.moip.ai.kr`.
-4. After propagation, confirm `https://marie.moip.ai.kr` and enable Enforce HTTPS when certificate is ready. GitHub commit alone does not deploy until Pages is configured.
+The ship is more than a vehicle: it is a home, a place to grow plants, prepare meals, repair equipment, observe distant stars, discover new destinations and preserve the stories of a shared voyage.
 
-Run locally: `python -m http.server 8000` then visit http://localhost:8000; optional `npm test`.
+Players can relax in the default healing mode, take the controls for a gentle flight, participate in cabin activities, or opt into a deeper resource-management and exploration simulation. Illustrated journals develop the authored fictional universe independently of gameplay.
 
-## Public privacy notes
+**Live site:** [marie.moip.ai.kr](https://marie.moip.ai.kr/)  
+**Current source version:** 0.8.0, with the SHES and HECC expansion.  
+**Installed PWA name:** Asteria-II.
 
-Only fictional diary scenarios should appear in published entries. Do not include real personal chat histories, full names, emails, private schedules, tokens, or API keys. Published `main` history may still contain previous fictional references and the original optional server-side LLM code: deleting files in later commits does **not** erase old commits. Check entire history prior to making the repo public. Future improvements via reviewed PRs.
+The current game interface and most authored stories are in Korean. This English README introduces the project to international readers. The characters, technology and adventures are fictional; the site is not a real spacecraft controller or a live AI companion service.
 
+## Life aboard
 
-## Flight implementation and checks
+<p align="center">
+  <img src="assets/map.webp" width="68%" alt="Overhead map of the ten ship modules">
+</p>
 
-- `flight-model.js` owns the transient simulation; `flight.js` handles Canvas, assets, input and lifecycle. No runtime dependencies or external CDN. Ship images load on the first FLIGHT selection.
-- Animation targets 30 fps, caps elapsed simulation steps at 50 ms and DPR at 2, and limits interactive/scenic objects to 14/4. These are implementation caps, not measured device performance claims.
-- Leaving FLIGHT/home, opening a modal, scrolling the flight section out of view, window blur or hiding the page stops the loop and clears held input. Reduced motion slows scenery to 0.3× and renders at up to 15 fps; manual steering stays responsive.
-- Flight is memory-only. Reloading starts a fresh flight without changing the existing site data policy. Black holes/gates are safe scenery; only manual asteroid encounters affect the flight shield.
-- `sw.js` precaches the flight modules and 18 optimized WebPs in the current versioned cache. `pwa.js` retains the existing user-approved update flow.
-- `npm test` runs Node regression tests. `node tests/flight.test.mjs` prints individual simulation/cache cases.
-- `python tests/browser-qa.py` requires Python Playwright and Chromium (`CHROMIUM_PATH` can override `/usr/bin/chromium`). It starts its own localhost server, checks desktop/mobile layouts and touch emulation, runs 150 seconds of auto flight, then installs the baseline v2 worker and verifies consent-based upgrade and offline use. Results and four captures are written to `work/qa/` (`MARIE_QA_OUTPUT` can override it).
-- Browser touch tests use Chromium emulation; Android installation, physical device touch and Safari/iOS performance require device QA.
+Explore ten connected rooms using the clickable overhead map, watch Marie's animated walking sprite, and follow daily activities and ship indicators.
 
-See [flight asset inventory](assets/flight/README.md) for source/crop details and byte sizes.
+Each room has its own playable event, accessible from the room dialog.
 
+| Room | Activity |
+| --- | --- |
+| Cockpit | Pilot a flight mission and collect luminous fragments |
+| Hydroponic garden | Tend and grow plants |
+| Kitchen | Prepare a recipe |
+| Lounge | Brew tea |
+| Bedroom | Arrange the bedroom |
+| Workshop | Assemble a robot |
+| Cargo bay | Sort cargo |
+| Observatory | Practice star memory |
+| Engine room | Complete a reactor timing challenge and access the SHES gateway |
+| Corridor | Patrol the ship |
 
-## Room events
+<p align="center">
+  <img src="assets/garden.webp" width="32%" alt="Hydroponic garden illustration">
+  <img src="assets/kitchen.webp" width="32%" alt="Ship kitchen illustration">
+  <img src="assets/observatory.webp" width="32%" alt="Observatory illustration">
+</p>
 
-Open a map room, then **이벤트**. **함께하기** and next-room navigation remain available in the original room view. Escape inside an event returns to that room; a second Escape closes the room. Games use the existing room dialog, with focus trapping and temporary background inertness during the event. The sticky toolbar keeps pause/return within reach on small screens.
+Room events include instructions, start, results, retry and return controls. Open a room and select **Event** (이벤트). The original shared-activity option remains available. Escape returns from the event to its room, and a second Escape closes the room.
 
-- `room-events.js` owns the single active event session, input, lifecycle, focus and result/retry flow.
-- `room-models.js` defines the ten distinct game rules. Healing mode keeps commemorative scores and unchanged resources. Survival mode uses one result receipt per round for resource/research rewards; failure and retry do not add penalties. Fixed diaries remain read-only. Game persistence is local and opt-in; no accounts or services are added.
-- `room-games.js` builds native controls and state-dependent visuals. `room-events.css` supplies authored CSS illustrations (growing plant, soup, assembled robot, bedroom, tea). Existing room images and Marie's sprite are reused; no new binary runtime artwork is needed. Audio remains silent.
-- `flight-scene.js` extracts the original Canvas scene for reuse by both home flight and the cockpit mission. `FlightModel` retains healing defaults on home flight; the mission opts out of automatic shield recovery and supplies a 45-second / six-fragment goal plus two reserve shields. Only the event controller advances mission physics; no second home loop runs behind the room modal.
-- The current service-worker cache includes the room JS/CSS modules as well as all existing art. First online preparation is required. After the worker is ready, all ten games start offline. Existing approval-based updates, manifest, icons and custom domain remain intact.
+In healing mode, scores are commemorative and gameplay resources remain unchanged by room-event rewards. In survival mode, a completed eligible round can award resources or research through a single result receipt. Failure and retry do not add resource penalties.
 
-Checks: `npm test`; `node tests/room-events.test.mjs` for individual rule cases; `python tests/rooms-browser-qa.py` for ten full UI flows, repeated entry, touch/keyboard, offline and v04-to-current PWA upgrade. The browser script requires Python Playwright and Chromium and advances time through Playwright's clock for the room missions. `python tests/browser-qa.py` separately retains the real 150-second home-flight regression. Results and temporary PNGs are written under ignored `work/`.
+## Explore the universe
 
-See [room QA and review notes](docs/room-events/QA.md) for the room matrix, captures, outcomes and device limitations. There is no lint/type-check/build pipeline in this plain static project; syntax and test commands are documented as such.
+### Flight view
 
+Switch between the cabin map and a Canvas-rendered flight scene with eight ship animation frames, layered stars, nebulae, planets, constellations, comets, black holes and warp gates.
+
+- **AUTO PILOT:** a gentle automated flight through scenic space.
+- **MANUAL PILOT:** steer using arrow keys or WASD when the flight area has focus, or use touch direction controls. Collect fragments and avoid asteroids.
+- The home-flight shield recovers after failure. Home flight does not consume the idle ship's resources; black holes and gates are scenic objects.
+- The cockpit mission has separate rules: a 45-second goal, six fragments and two reserve shields, without automatic shield recovery.
+
+The **Auto Voyage** (자동 여행) switch independently controls the cabin clock, resource simulation and destination progression. The three existing destinations update the flight HUD and voyage log. Scenic flybys do not trigger additional travel costs.
+
+### Ship perspectives
+
+| View | Purpose |
+| --- | --- |
+| Ship Module Map | Explore the current ten-room home |
+| Flight View | Watch or steer the spaceship |
+| Exterior Vision | Imagine a future expanded starship home |
+| Cutaway | Explore the conceptual interior and navigate to the existing rooms |
+
+The future exterior and cutaway artwork depict a possible expansion, not an already completed enlargement of the canonical ship. The map supports fullscreen viewing, with a CSS fallback where appropriate.
+
+The [3D Bridge](https://asteria-bridge.moip.ai.kr/) opens a separately hosted experience in a new tab. Its SHES state is not synchronized with Marie World and it is not part of this application's offline cache.
+
+## Healing, survival and discovery
+
+Healing is the default experience. Survival and persistent device saves are explicit choices, not automatically activated features.
+
+| System | Gameplay |
+| --- | --- |
+| Crew life | Optional jobs and movement along the ten-room graph, including gardening, cooking, repair, reading, tea, recording, rest and inspection |
+| Survival | Fractional resource stocks, consumption, production, warnings, emergency recovery and safe withdrawal |
+| Exploration | Observation, drone-test and sample missions on three existing routes |
+| Research | Materials and research rewards; three prerequisite technologies |
+| Construction | Greenhouse and recycling facilities with production effects and partial demolition refunds |
+| Local saves | Opt-in device persistence, validated JSON import/export and app-only save deletion |
+
+The gameplay clock, resources, missions and procedural logs are separate from the authored voyage archive. Gameplay cannot change the official fictional history or resolve its deliberately open story questions.
+
+See the [v2 development roadmap](docs/v2-roadmap/README.md) and [save and QA contract](docs/v2-roadmap/pr08/README.md) for the staged implementation and boundaries.
+
+## SHES — fictional starship engineering
+
+<p align="center">
+  <img src="assets/shes/hecc/thumbnail.webp" width="48%" alt="HECC control center artwork">
+  <img src="assets/sae-01/engine-room.webp" width="48%" alt="SAE-01 fictional engine room">
+</p>
+
+The SHES expansion introduces a fictional energy system with five subspace engine compartments and a central HECC control center. Enter the engine room and choose **SHES Subspace Gateway** (SHES 아공간 관문), then start simulated operation at HECC.
+
+The following values are fictional game energy units, not physical power ratings or real engineering specifications.
+
+| Level | Engine | Gross output (EU/s) | Internal consumption (EU/s) | Conversion loss |
+| --- | --- | ---: | ---: | ---: |
+| 0 | Existing reserve engine | 36 | 0 | 0% |
+| 1 | SAE-01 | 78 | 2 | 8% |
+| 2 | SBE-02 | 100 | 3 | 10% |
+| 3 | SZE-03 | 125 | 4 | 6% |
+| 4 | SDE-04 | 160 | 5 | 12% |
+| 5 | MDE-05 | 210 | 7 | 15% |
+
+The shared simulation models demand, supply, internal consumption, conversion losses, reserve energy and buffer storage. It supports AUTO, MANUAL, INDEPENDENT and PARALLEL operating modes, engine isolation, cooldown, authorization, emergency stop and priority allocation to life support when supply is insufficient.
+
+The native WebGL core visualizations support drag, wheel and touch controls, zoom and rotation. HIGH and STANDARD modes use different rendering densities; ECO uses WebP sprite atlases and STATIC uses still images. Fallbacks address graphics-context loss and sustained low performance, and reduced-motion settings stop decorative rotation and supply-line animation.
+
+Individual engine guidebooks, blueprints and an integrated HECC guide can be read offline after the required cache preparation. Large optional assets are downloaded when requested; a cached static image provides a fallback when unavailable.
+
+SHES state is independent of the survival inventory and official voyage journals. Saved SHES data is restored paused with engines in Level 0 safe standby; MDE-05 practice authorization must be reconfirmed. The story canon remains distinct from experimental engine activation.
+
+**Science-fiction boundary:** SHES, subspace technology and its advanced engines are imaginary concepts designed for this universe. The system does not demonstrate the feasibility of antimatter, black-hole, zero-point, dark-energy or multidimensional power generation. All controls and energy values belong to the game simulation.
+
+Read the [SHES engineering and validation documentation](docs/shes/README.md), [SAE-01 documentation](docs/sae-01/) and [artwork manifest](assets/shes/manifest.json).
 
 ## Illustrated voyage archive
 
-In **항해 일기**, keep **마리의 일기** selected to read the original ten diaries, or choose **E와 함께한 항해** for the new collection. A scene opens a native dialog with previous/next, Escape, focus/scroll restoration, image alt/fallback and day/night reading controls. The reading theme follows the system until changed and stays in memory only. The ship and original diary styling remain unchanged.
+<p align="center">
+  <img src="assets/voyage-001/00_voyage_cover.webp" width="48%" alt="Voyage volume 001 cover">
+  <img src="assets/voyage-002/00_album_cover.webp" width="48%" alt="Voyage volume 002 cover">
+</p>
 
-`data/voyage_collections.json` registers collections. `data/voyage_entries.json` retains the supplied twelve records in editorial order. `data/CANON_MEMORY.md` is the supplied author canon; its download is behind a spoiler-labelled disclosure. The on-screen state panel/copy text is a fixed fictional DAY 001 snapshot, independent of the live ship clock, flight counter or resources. Approximate scene times are labelled **대략**. The public synopsis does not reveal the character's secret.
+The story archive preserves Marie and E's fictional adventures as hand-authored, read-only editorial records.
 
-The archive is static editorial content. It does **not** automatically store chats or synchronize ChatGPT memory; a reader must explicitly pass the summary/canon into another conversation. New scenes are edited as JSON/art and reviewed through PRs. See [authoring guide](docs/voyage-001/AUTHORING.md).
+| Collection | Contents |
+| --- | --- |
+| Marie's Diary | Ten original illustrated fictional diary entries |
+| Voyage with E — Volume 001 | Twelve records in editorial order and sixteen WebP illustrations, including supplementary artwork |
+| Voyage with E — Volume 002 | Five daily-life journals and five original leisure-album images, with framed versions and a cover |
 
-`marie-v06-voyage-2` precaches the reader code/CSS, story metadata, canon and all sixteen images (1,213,742 bytes after the 2026-10-26 panel recrop). One completed online service-worker preparation is required; subsequent offline reloads can read both collections. Existing `pwa.js` continues to require user approval for activation.
+Open **Voyage Diary** (항해 일기) to select the original diaries or **Voyage with E** (E와 함께한 항해). The volume 002 leisure album also has an independent five-image grid. Its five source images and framed versions represent the same subjects, not eleven distinct scenes.
 
-Validation: `npm test`, `node tests/voyage.test.mjs`, and `python tests/voyage-browser-qa.py` (Python Playwright + Chromium). Temporary files go to ignored `work/voyage-qa/`; `MARIE_VOYAGE_QA_OUTPUT` can override it. The existing flight and room browser QA scripts remain available. [Review notes and captures](docs/voyage-001/QA.md) distinguish browser emulation and local PWA upgrade checks from untested devices/production hosting.
+The reader supports keyboard and touch navigation, previous/next, Escape, focus and scroll restoration, day/night reading themes, image fallbacks and original photo downloads. Photo-to-journal links use explicit image references rather than array position.
 
+Fixed story snapshots and approximate times are editorial records, not live telemetry. Canon downloads are behind spoiler-labelled disclosures. The archive neither records private conversations nor automatically synchronizes ChatGPT memory. Readers must explicitly transfer any appropriate story summary to another conversation.
 
-## Marie leisure album / volume 002
+New stories are published through reviewed repository changes, not written by visitors.
 
-In **항해 일기 → E와 함께한 항해**, select volume 002 for five new daily-life journals, or open **마리의 여가 사진첩 · 5장** for the independent photo grid. Original diaries and volume 001 remain the default existing collections.
+See [Volume 001 authoring](docs/voyage-001/AUTHORING.md) and [Volume 002 authoring](docs/leisure-v002/AUTHORING.md).
 
-The album uses the five supplied **1448×1086 (4:3) WebPs**. The same subjects have five **960×540 (16:9) framed versions** and a cover for volume 002. Originals, frames and JSON are copied unchanged. There are five source photographs/illustrations, not eleven distinct scenes. No PNG is added.
+## Privacy, persistence and offline play
 
-The shared dialog keeps each source's aspect ratio, fits the whole photo, provides original WebP download and links each photo to its related journal and back. Photo and journal orders differ, so links are resolved by `diary_image`, not array position. Tab/Escape, return focus, day/night themes, lazy loading and failure text remain available. No room game or simulation code is changed.
+Marie World is a static, single-player browser application. Dialogue is prewritten; crew behavior is a scripted game system. There is no live LLM connection, OpenAI API integration, chat transmission, account requirement or visitor database in the current runtime.
 
-The volume-002 snapshot is the last known **DAY 001 14:58** estimate (2,037,120 km, assumed 12 km/s, approximately 47h9m), not a DAY 002 live sensor or a new resource calculation. Seed germination/yield, cat identity and drone readiness remain unresolved as supplied. Canon 002 is a separate spoiler-labelled download; canon 001 is preserved.
+- Default gameplay state is held in memory.
+- Device auto-save is OFF until explicitly enabled. Once enabled, progress is stored immediately and approximately every ten seconds.
+- Reopening restores game time paused. Pending crew jobs are cleared; pending missions resume only after restarting game time.
+- Validated JSON backup and import are available without enabling browser storage. Disabling auto-save preserves the previous save for manual loading. App-only deletion clears the application's own storage keys.
+- Save envelope v3 includes SHES state; earlier v1/v2 saves migrate with existing resources and facilities preserved.
+- The service worker caches the core application, art, room games and story volumes after initial online preparation. Optional high-resolution assets and the external bridge are not guaranteed offline.
+- Existing user-approved PWA updates remain in place. Installation, name/icon refresh and offline behavior depend on browser and operating-system support.
 
-`leisure-data.js` validates the album, source dimensions and photo/journal links. `leisure.css` scopes album layout; `voyage.js` reuses the existing native reader for photos. Only supplementary registry scenes accept the constrained `assets/marie-leisure/` path; journal covers and primary illustrations keep the existing voyage path rules.
+Only fictional scenarios should be published. Do not add real personal conversations, private schedules, full names, contact details, credentials or API keys. Review Git history and commit metadata: removing files in a later commit does not erase historical versions. The prior README notes historical optional server-side LLM code; this document does not claim the entire repository history has been audited.
 
-`marie-v07-leisure-1` precaches both volumes, full photos, framed assets, metadata and core viewer files. First online preparation is required. User-approved activation through unchanged `pwa.js` is retained. No account, visitor input, browser persistence or automatic chat/memory synchronization is added.
+## Architecture
 
-Checks: `npm test`, `node tests/leisure.test.mjs`, `python tests/leisure-browser-qa.py`, and the existing voyage/room/flight browser QA scripts. Temporary captures and downloads go under ignored `work/`. See [002 QA and captures](docs/leisure-v002/QA.md) and [content maintenance](docs/leisure-v002/AUTHORING.md).
+The application uses native HTML, CSS and JavaScript, Canvas flight rendering, WebGL core visualization, bundled WebP art and a service worker. No runtime dependencies, build pipeline or external CDN are required for the core application.
 
-### v2 단계별 개발
+```text
+MarieWorld/
+├── index.html            # Main ship interface
+├── app.js                # Core UI, authored diaries and dialogue
+├── game/                 # State, runtime, resources, missions and models
+├── flight-model.js       # Transient flight simulation
+├── flight-scene.js       # Shared Canvas scene
+├── flight.js             # Home flight and input lifecycle
+├── room-events.js        # Active room event controller
+├── room-models.js        # Ten room game rules
+├── room-games.js         # Room event controls and visuals
+├── crew-life.js          # Crew jobs and navigation UI
+├── survival-ui.js        # Survival mode interface
+├── exploration-ui.js     # Exploration and research interface
+├── building-ui.js        # Construction interface
+├── save-ui.js            # Consent-based saves and backup
+├── ship-*.js             # Ship perspectives and navigation
+├── shes-*.js             # SHES control, WebGL and guidebooks
+├── sae-*.js              # SAE-specific displays
+├── voyage*.js            # Illustrated journal reader and data
+├── leisure-data.js       # Leisure album validation
+├── data/                 # Fictional story collections and manifests
+├── assets/               # Ship art, sprites, journals and engine assets
+├── icons/                # PWA installation assets
+├── docs/                 # Design, authoring and QA documentation
+├── tests/                # Node and browser regressions
+├── manifest.webmanifest  # Asteria-II PWA metadata
+├── pwa.js                # Install and update consent flow
+├── sw.js                 # Versioned offline cache
+└── CNAME                 # marie.moip.ai.kr
+```
 
-공통 상태·이벤트 기반과 후속 외관/단면/생활·탐사 기능의 검토 범위는 [v2 로드맵](docs/v2-roadmap/README.md)에 기록합니다. 기본 힐링 동작과 기존 정적 항해 기록은 유지합니다.
+Flight animation targets 30 fps, caps elapsed simulation steps at 50 ms and DPR at 2, and limits interactive/scenic objects to 14/4. These are implementation caps, not measured performance guarantees. Leaving the view, opening a modal, scrolling out of view, window blur or tab hiding stops the loop and clears held input. Reduced motion slows scenery and reduces rendering frequency.
 
-## v0.8 gameplay
+## Run locally
 
-- Optional crew jobs follow the ten-room graph before garden/cooking/repair/reading/tea/record/rest/inspection. Modal, hidden-page and manual time pauses share one runtime. Existing sprite art is temporary; fixed illustrations are not animation frames.
-- Healing stays the default. Explicit survival mode models fractional stock/production/consumption with warning, emergency recovery and safe withdrawal.
-- Observation, drone-test and sample missions on three existing routes earn game materials/research. Three prerequisite technologies unlock greenhouse/recycling facilities with real production effects and partial demolition refunds.
-- Device saves are OFF until consent. Enabling stores now and about every 10 seconds; reopening restores paused. Validated JSON import/export works without enabling browser storage. Disabling preserves the previous file for manual load; delete clears only this app's keys. Pending crew jobs are cleared; pending missions resume only after the user restarts game time.
-- Official 001/002 stories, their fixed clocks/ETA, all original illustrations and the leisure album remain separate from gameplay. No real conversation upload or automatic ChatGPT memory synchronization.
+With Git and Python 3 installed:
 
-See [the complete roadmap](docs/v2-roadmap/README.md) and [save/QA contract](docs/v2-roadmap/pr08/README.md). These are feature PRs; main merge and production deployment require separate review.
+```sh
+git clone https://github.com/teamprotofelix/MarieWorld.git
+cd MarieWorld
+python -m http.server 8000
+```
 
-## ASTERIA-II SHES
+Open [http://localhost:8000/](http://localhost:8000/). Use localhost or HTTPS for service-worker and PWA functionality. The manifest is configured for the custom-domain root.
 
-선실 지도에서 **엔진실 → SHES 아공간 관문**을 선택합니다. HECC에서 운용 시작을 누르면 Level 0~5의 전력 수요와 공급을 모의 운전할 수 있습니다. 기관 카드를 열면 개별 제어와 오프라인 가이드북을 사용할 수 있습니다. 운용 기록은 공식 항해일지 및 생존 모드 재고와 독립적입니다.
+### GitHub Pages
 
-- 지도 우측 상단에서 **지도 전체 화면**을 선택합니다. 모바일 브라우저는 필요할 때 화면을 덮는 보기로 전환합니다. 조종실과 상단 메뉴의 **3D 함교 입장**은 별도 사이트를 새 탭에서 엽니다. 두 사이트의 SHES 상태는 동기화되지 않습니다.
-- 설치 앱의 이름은 **Asteria-II**입니다. 기존 설치 앱의 이름과 아이콘 갱신 시점은 브라우저와 OS에 따라 다릅니다. 변경이 반영되지 않으면 필요한 게임 JSON을 먼저 내려받고, 앱 아이콘을 제거한 뒤 사이트를 다시 열어 설치할 수 있습니다.
-- 기기 저장에 동의하거나 직접 파일을 내려받으면 SHES 진행을 함께 보관합니다. 복원 시 모의 운용은 일시정지, 엔진은 Level 0 안전 대기에서 시작됩니다.
+The repository is public, and the existing CNAME is `marie.moip.ai.kr`. The intended branch-based deployment is **Settings → Pages → Deploy from a branch → main → /(root)**. Preserve `.nojekyll`, CNAME and the established install identifier and scope. Pages configuration, DNS and HTTPS must be valid for deployment; a Git commit alone is not proof that the live site has updated.
 
-설계와 운용 사양은 [SHES 개발 및 검증 기록](docs/shes/README.md)에서 확인할 수 있습니다.
+## Development and validation
+
+Node.js 20 or later is required for the unit-test command, not for playing the game.
+
+```sh
+npm test
+node tests/flight.test.mjs
+node tests/room-events.test.mjs
+node tests/voyage.test.mjs
+node tests/leisure.test.mjs
+node tests/shes.test.mjs
+```
+
+Browser QA uses Python Playwright and Chromium for the existing flight, room, story and gameplay scripts:
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser-qa.py
+python tests/rooms-browser-qa.py
+python tests/voyage-browser-qa.py
+python tests/leisure-browser-qa.py
+```
+
+Set `CHROMIUM_PATH` as required for the environment. The flight browser suite includes a real 150-second automatic-flight regression and consent-based PWA upgrade checks. Room suites test all ten game flows, touch/keyboard emulation and offline use. Outputs are written under ignored `work/` directories unless overridden.
+
+The SHES browser check is `node tests/shes-browser.cjs` and requires Node Playwright and Chromium in the development environment. See the script and [SHES documentation](docs/shes/README.md) for `ASTERIA_URL`, `ASTERIA_SCREENSHOTS` and Chromium configuration.
+
+The SHES documentation describes 97 existing regression cases plus 16 SHES cases and a desktop/mobile-width browser validation matrix. These are documented test scopes, not a fresh test run or a promise of device compatibility. Physical Android/iOS installation and touch behavior, Safari, Firefox, icon cache refresh and real-device GPU performance remain unverified in the cited QA notes.
+
+Additional references:
+
+- [Flight artwork inventory](assets/flight/README.md)
+- [Room events QA](docs/room-events/QA.md)
+- [Voyage 001 QA](docs/voyage-001/QA.md)
+- [Leisure volume 002 QA](docs/leisure-v002/QA.md)
+- [Staged v2 implementation](docs/v2-roadmap/README.md)
+
+## Contributing to the universe
+
+Marie World welcomes thoughtful improvements to cozy game design, creative coding, worldbuilding, accessibility, performance and offline browser experiences.
+
+Use [GitHub Issues](https://github.com/teamprotofelix/MarieWorld/issues) to report technical problems or suggest improvements, and reviewed pull requests for changes. Preserve the default healing mode, existing save compatibility, authored canon, user consent and separation between gameplay and fictional story history.
+
+Do not treat a speculative concept illustration as a canonical event, or publish private information as story material. Respect existing character and artwork rights. No new repository-wide reuse license is asserted by this README.
+
+---
+
+<p align="center"><strong>Among all the stars, a little place to call home.</strong></p>
+<p align="center">Marie World · ASTERIA-II · TeamProtoFelix</p>
+<p align="center"><a href="https://marie.moip.ai.kr/">Begin your voyage</a></p>
